@@ -1,0 +1,181 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+
+/*
+ * Tailwind v4 `@theme inline` connects our CSS custom properties in
+ * `styles/tokens.css` directly to utility classes such as:
+ *   bg-void, bg-surface, text-primary, text-secondary, border-subtle,
+ *   text-accent, text-lamp, font-display, font-sans, font-mono
+ */
+@theme inline {
+  --color-void: var(--bg-void);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-accent: var(--border-accent);
+
+  --color-ink-primary: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent-electric);
+  --color-accent-hover: var(--accent-electric-hover);
+  --color-lamp: var(--lamp-warm);
+
+  --color-status-tbc: var(--status-tbc);
+  --color-status-placeholder: var(--status-placeholder);
+
+  --font-display: "Space Grotesk Variable", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Base document styling */
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+/* Honor OS reduced-motion preference for smooth scrolling too */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100svh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent accessible focus indicator across buttons, links, and inputs */
+:focus-visible {
+  outline: 2px solid var(--accent-electric);
+  outline-offset: 3px;
+}
+
+/*
+ * Keyboard skip navigation link.
+ * Uses real box dimensions + transform rather than sr-only/clip-path so it
+ * always pops cleanly above the fixed header across browsers on Tab focus.
+ */
+.skip-link {
+  position: fixed;
+  top: 0.875rem;
+  left: 1rem;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.5rem;
+  border: 2px solid #f8fafc;
+  background-color: #2563eb;
+  padding: 0.625rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+  transform: translateY(-220%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+  outline: 3px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Clean custom selection matching the electric-blue accent */
+::selection {
+  background-color: var(--accent-electric-glow);
+  color: var(--text-primary);
+}
+
+/* Reusable subtle editorial panel surface */
+.studio-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+/* Subtle section grid container */
+.studio-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .studio-container {
+    padding-inline: 2rem;
+  }
+}
+
+/* Print the text resume cleanly instead of printing the dark studio chrome. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .resume-no-print {
+    display: none !important;
+  }
+
+  .resume-page {
+    min-height: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .resume-page main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .resume-sheet {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+  }
+
+  .resume-sheet * {
+    color: #111827 !important;
+    border-color: #d1d5db !important;
+  }
+
+  .resume-sheet a {
+    text-decoration: none !important;
+  }
+}
+
+/* Very restrained ambient studio vignette (warm top-left, cool top-right) */
+.ambient-studio-bg {
+  background-image:
+    radial-gradient(60rem 36rem at 14% 0%, rgba(232, 195, 145, 0.065), transparent 60%),
+    radial-gradient(52rem 34rem at 88% 8%, rgba(59, 130, 246, 0.075), transparent 62%);
+}
