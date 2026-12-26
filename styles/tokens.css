@@ -1,0 +1,62 @@
+/*
+ * JHANVERSE Design Tokens
+ * -----------------------------------------------------------------------------
+ * Single source of truth for colors, surfaces, lighting accents, borders,
+ * typography scales, radii, and elevation shadows.
+ *
+ * Visual concept: "Warm desk-lamp key light + cool electric-blue monitor fill"
+ * against a deep charcoal / muted graphite digital studio.
+ */
+
+:root {
+  /* Core backgrounds (near-black charcoal, never flat #000) */
+  --bg-void: #0a0b0d;
+  --bg-surface: #121418;
+  --bg-elevated: #1a1d24;
+  --bg-glass: rgba(18, 20, 24, 0.78);
+
+  /* Hairline borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(59, 130, 246, 0.45);
+
+  /* Typography hierarchy (all verified WCAG AA >= 4.5:1 on void & surface) */
+  --text-primary: #f2f3f5;
+  --text-secondary: #9ba1ad;
+  --text-muted: #8b93a3;
+
+  /* Restrained accent palette */
+  --accent-electric: #3b82f6;
+  --accent-electric-hover: #60a5fa;
+  --accent-electric-soft: rgba(59, 130, 246, 0.14);
+  --accent-electric-glow: rgba(59, 130, 246, 0.28);
+
+  /* Warm neutral desk-lamp highlights */
+  --lamp-warm: #e8c391;
+  --lamp-warm-soft: rgba(232, 195, 145, 0.12);
+
+  /* Semantic status indicators */
+  --status-tbc: #d4a76a;
+  --status-tbc-bg: rgba(212, 167, 106, 0.12);
+  --status-placeholder: #8e96a6;
+  --status-placeholder-bg: rgba(142, 150, 166, 0.12);
+  --status-success: #4ade80;
+  --status-error: #f87171;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
+
+  /* Elevation shadows */
+  --shadow-card: 0 18px 50px -24px rgba(0, 0, 0, 0.85);
+  --shadow-glow-blue: 0 0 0 1px rgba(59, 130, 246, 0.3), 0 12px 40px -12px rgba(59, 130, 246, 0.22);
+
+  /* Layout constants */
+  --nav-height: 4.25rem;
+  --container-max: 76rem;
+
+  /* Motion timings */
+  --ease-cinematic: cubic-bezier(0.22, 1, 0.36, 1);
+}
